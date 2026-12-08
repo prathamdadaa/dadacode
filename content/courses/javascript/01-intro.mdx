@@ -1,0 +1,155 @@
+---
+title: "Introduction to Python"
+summary: "Run your first script, then learn values, lists, loops, functions and reading input."
+minutes: 15
+---
+
+Python reads like plain English, which makes it a great first language and a fast way to solve problems. There is no separate compile step: you write code and run it.
+
+## Hello, world
+
+```python runnable
+print("Hello, DadaCode!")
+```
+
+`print()` shows a value. Change the text and press **Run**.
+
+## Variables and types
+
+You do not declare types in Python. A variable is just a name for a value.
+
+```python runnable
+name = "Asha"
+age = 20
+height = 1.68
+is_student = True
+
+print(name, "is", age, "years old")
+print(type(age), type(height), type(is_student))
+print(f"{name} is {height} m tall")
+```
+
+The `f"..."` form is an **f-string**: anything inside the curly braces is replaced by its value.
+
+## Numbers and operators
+
+```python runnable
+a = 17
+b = 5
+
+print(a + b)    # 22
+print(a / b)    # 3.4  (true division)
+print(a // b)   # 3    (whole-number division)
+print(a % b)    # 2    (remainder)
+print(a ** b)   # 1419857  (power)
+```
+
+## Making decisions
+
+Python uses **indentation** instead of braces. The indented lines belong to the `if`.
+
+```python runnable
+score = 72
+
+if score >= 90:
+    print("Excellent")
+elif score >= 60:
+    print("Pass")
+else:
+    print("Try again")
+```
+
+## Lists
+
+A list holds many values in order. Indexes start at 0.
+
+```python runnable
+nums = [4, 8, 15, 16, 23, 42]
+nums.append(99)
+
+print(nums[0], nums[-1])     # first and last
+print(len(nums))             # how many
+print(nums[1:4])             # a slice: items 1, 2, 3
+print(sum(nums), max(nums))
+```
+
+## Loops
+
+```python runnable
+total = 0
+for i in range(1, 6):        # 1, 2, 3, 4, 5
+    total += i
+    print(f"i = {i}, total = {total}")
+
+for fruit in ["apple", "banana", "cherry"]:
+    print(fruit.upper())
+```
+
+A `while` loop repeats while a condition stays true:
+
+```python runnable
+n = 27
+steps = 0
+while n != 1:
+    n = n // 2 if n % 2 == 0 else 3 * n + 1
+    steps += 1
+print("Reached 1 after", steps, "steps")
+```
+
+## Functions
+
+```python runnable
+def average(values):
+    return sum(values) / len(values)
+
+def greet(name, punctuation="!"):
+    return "Hello, " + name + punctuation
+
+print(average([80, 90, 100]))
+print(greet("Asha"))
+print(greet("Ravi", "?"))
+```
+
+## Dictionaries
+
+A dictionary maps keys to values and looks them up very quickly. You will use them constantly in DSA problems.
+
+```python runnable
+ages = {"Asha": 20, "Ravi": 22}
+ages["Meera"] = 19
+
+for person, age in ages.items():
+    print(person, age)
+
+print("Ravi" in ages)        # True
+print(ages.get("Zoya", -1))  # -1 when missing
+```
+
+## Reading input
+
+Problems give you data on **standard input**. Open the **stdin** box and type `3 4`, then run:
+
+```python runnable
+a, b = map(int, input().split())
+print("Sum =", a + b)
+```
+
+To read everything at once, which is handy for larger inputs:
+
+```python runnable
+import sys
+
+data = sys.stdin.read().split()
+numbers = [int(x) for x in data]
+print("Count:", len(numbers), "Total:", sum(numbers))
+```
+
+Type a few numbers separated by spaces or new lines in **stdin** to try it.
+
+## Check yourself
+
+1. What is the difference between `/` and `//`?
+2. How do you get the last item of a list?
+3. Why is a dictionary lookup usually faster than searching a list?
+
+Next, try the **Two Sum** problem in Practice.
