@@ -1,0 +1,198 @@
+---
+title: "Pointers and References"
+summary: "Understand memory addresses, pointers, references and when to use each."
+minutes: 20
+---
+
+Every variable lives somewhere in memory, and every memory location has an **address**. A **pointer** is a variable that stores an address. Pointers look scary at first, but they follow a few simple rules.
+
+## Addresses and pointers
+
+- `&x` means "the address of `x`".
+- `int* p` declares a pointer to an `int`.
+- `*p` means "the value stored at the address in `p`" (this is called dereferencing).
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    int x = 10;
+    int* p = &x;      // p holds the address of x
+
+    std::cout << "x = " << x << "\n";
+    std::cout << "*p = " << *p << "\n";
+
+    *p = 25;          // change x through the pointer
+    std::cout << "x is now " << x << "\n";
+    return 0;
+}
+```
+
+Printing a raw address gives a different number on every run, so we usually look at the values instead.
+
+## Pointers and functions
+
+C++ passes arguments **by value**: the function gets a copy. To let a function change the caller's variable, pass its address.
+
+```cpp runnable
+#include <iostream>
+
+void addOne(int* n) {
+    *n = *n + 1;
+}
+
+int main() {
+    int count = 5;
+    addOne(&count);
+    addOne(&count);
+    std::cout << "count = " << count << "\n";
+    return 0;
+}
+```
+
+## References: a friendlier alias
+
+A **reference** is another name for an existing variable. It must be set when created and cannot be reseated later. It gives you the power of a pointer without the `*` and `&` noise.
+
+```cpp runnable
+#include <iostream>
+
+void addOne(int& n) {
+    n++;
+}
+
+void swapValues(int& a, int& b) {
+    int tmp = a;
+    a = b;
+    b = tmp;
+}
+
+int main() {
+    int count = 5;
+    addOne(count);
+
+    int a = 1, b = 2;
+    swapValues(a, b);
+
+    std::cout << "count = " << count << "\n";
+    std::cout << "a = " << a << ", b = " << b << "\n";
+    return 0;
+}
+```
+
+| | Pointer | Reference |
+|---|---|---|
+| Can be null | yes (`nullptr`) | no |
+| Can change what it points to | yes | no |
+| Syntax to use the value | `*p` | just the name |
+
+Prefer references when you can; use pointers when something may be absent or needs to change target.
+
+## Arrays are pointers in disguise
+
+An array name converts to a pointer to its first element, and adding to a pointer moves by whole elements.
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    int arr[4] = {10, 20, 30, 40};
+    int* p = arr;
+
+    for (int i = 0; i < 4; i++) {
+        std::cout << *(p + i) << " ";
+    }
+    std::cout << "\n";
+    std::cout << "arr[2] = " << arr[2] << ", *(arr + 2) = " << *(arr + 2) << "\n";
+    return 0;
+}
+```
+
+`arr[i]` is just shorthand for `*(arr + i)`.
+
+## Null pointers
+
+A pointer that points nowhere should be `nullptr`. Always check before dereferencing.
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    int* p = nullptr;
+
+    if (p == nullptr) {
+        std::cout << "p points to nothing, so we must not use *p\n";
+    }
+
+    int value = 7;
+    p = &value;
+    if (p != nullptr) {
+        std::cout << "Now *p = " << *p << "\n";
+    }
+    return 0;
+}
+```
+
+Dereferencing a null pointer crashes the program. In the console you will see a **Runtime Error**.
+
+## Dynamic memory
+
+`new` allocates memory that lives until you free it with `delete`. Forgetting to free it is a **memory leak**.
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    int* p = new int(42);
+    std::cout << "*p = " << *p << "\n";
+    delete p;
+    p = nullptr;
+
+    int n = 5;
+    int* squares = new int[n];
+    for (int i = 0; i < n; i++) {
+        squares[i] = i * i;
+    }
+    for (int i = 0; i < n; i++) {
+        std::cout << squares[i] << " ";
+    }
+    std::cout << "\n";
+    delete[] squares;   // arrays need delete[]
+    return 0;
+}
+```
+
+In modern C++ you rarely write `new` and `delete` yourself. `std::vector` and smart pointers such as `std::unique_ptr` free memory automatically:
+
+```cpp runnable
+#include <iostream>
+#include <memory>
+#include <vector>
+
+int main() {
+    auto p = std::make_unique<int>(42);   // freed automatically
+    std::cout << "*p = " << *p << "\n";
+
+    std::vector<int> squares;
+    for (int i = 0; i < 5; i++) {
+        squares.push_back(i * i);
+    }
+    std::cout << "last square: " << squares.back() << "\n";
+    return 0;
+}
+```
+
+## Common mistakes
+
+- Using a pointer after `delete` (a dangling pointer).
+- Returning a pointer or reference to a local variable that no longer exists.
+- Writing past the end of an array.
+- Forgetting `delete[]` for memory allocated with `new[]`.
+
+## Check yourself
+
+1. What is the difference between `&x` and `*p`?
+2. Why can a function with an `int&` parameter change the caller's variable?
+3. Why is `std::vector` safer than `new int[n]`?
+
+Ready to apply this? Head to **Practice** and solve Two Sum.

@@ -1,0 +1,6 @@
+{
+  "title": "C++",
+  "description": "Fast, close to the hardware, and the language of competitive programming. Start with the basics, then learn how pointers and references work.",
+  "level": "beginner",
+  "lessons": ["01-basics", "02-pointers"]
+}

@@ -1,0 +1,156 @@
+---
+title: "C++ Basics"
+summary: "Compile your first program, store values, read input and repeat work with loops."
+minutes: 15
+---
+
+C++ is a compiled language: your source code is translated to a machine program first, then run. On DadaCode the **Run** button does both steps for you. If the compiler finds a mistake you will see its message instead of output.
+
+## Your first program
+
+Every C++ program starts running in a function called `main`.
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    std::cout << "Hello, DadaCode!" << std::endl;
+    return 0;
+}
+```
+
+- `#include <iostream>` brings in input and output tools.
+- `std::cout` prints to the screen, and `<<` feeds it values.
+- `return 0;` tells the system the program finished successfully.
+
+Try changing the message and pressing **Run** again.
+
+## Variables and types
+
+A variable has a **type** that decides what it can hold.
+
+| Type | Holds | Example |
+|---|---|---|
+| `int` | whole numbers | `42` |
+| `long long` | very large whole numbers | `9000000000` |
+| `double` | decimal numbers | `3.14` |
+| `char` | one character | `'A'` |
+| `bool` | true or false | `true` |
+| `std::string` | text | `"hello"` |
+
+```cpp runnable
+#include <iostream>
+#include <string>
+
+int main() {
+    int age = 20;
+    double price = 19.99;
+    char grade = 'A';
+    bool passed = true;
+    std::string name = "Asha";
+
+    std::cout << name << " is " << age << " years old\n";
+    std::cout << "Grade " << grade << ", price " << price << "\n";
+    std::cout << "Passed? " << passed << "\n";
+    return 0;
+}
+```
+
+A `bool` prints as `1` for true and `0` for false by default.
+
+## Reading input
+
+`std::cin` reads from **standard input**, which is exactly how DSA problems give you data. Open the **stdin** box on the snippet below and type two numbers separated by a space, for example `3 4`.
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    int a, b;
+    std::cin >> a >> b;
+    std::cout << "Sum = " << a + b << "\n";
+    return 0;
+}
+```
+
+## Making decisions
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    int score = 72;
+
+    if (score >= 90) {
+        std::cout << "Excellent\n";
+    } else if (score >= 60) {
+        std::cout << "Pass\n";
+    } else {
+        std::cout << "Try again\n";
+    }
+    return 0;
+}
+```
+
+## Loops
+
+A `for` loop has three parts: a start, a condition to keep going, and a step.
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    int total = 0;
+    for (int i = 1; i <= 5; i++) {
+        total += i;
+        std::cout << "i = " << i << ", total = " << total << "\n";
+    }
+    return 0;
+}
+```
+
+A `while` loop repeats as long as its condition is true:
+
+```cpp runnable
+#include <iostream>
+
+int main() {
+    int n = 27;
+    int steps = 0;
+    while (n != 1) {
+        n = (n % 2 == 0) ? n / 2 : 3 * n + 1;
+        steps++;
+    }
+    std::cout << "Reached 1 after " << steps << " steps\n";
+    return 0;
+}
+```
+
+## Vectors
+
+A `std::vector` is a resizable list, the array type you will use most in problems.
+
+```cpp runnable
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> nums = {4, 8, 15, 16, 23, 42};
+    nums.push_back(99);
+
+    long long sum = 0;
+    for (int x : nums) {
+        sum += x;
+    }
+    std::cout << "Count: " << nums.size() << ", sum: " << sum << "\n";
+    return 0;
+}
+```
+
+## Check yourself
+
+1. What does `return 0;` in `main` mean?
+2. Why use `long long` instead of `int` for a sum of many large numbers?
+3. What does `for (int x : nums)` do?
+
+Next up: pointers and references.
